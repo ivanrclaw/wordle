@@ -1,45 +1,3 @@
-// ===== WORD LISTS =====
-const WORDS = [
-  "abuel","acero","actos","adios","agudo","aguja","aires","altar","amado","amiga","amigo","angel","anima","anote","antes","apodo","arder","arena","arroz","audio",
-  "bajar","bando","barco","barra","basta","bello","besos","bicho","blusa","bomba","bordo","bosque","brote","bruja","bruto","bueno","busca","buzon","cabra","cacao",
-  "calle","campa","campo","canal","canto","carne","carro","casas","casco","causa","cerco","cerdo","chico","chile","cielo","cinco","cines","clara","claro","clase",
-  "clavo","comer","copas","coral","coraz","corte","cosas","crema","creer","crudo","cruel","cubre","cuero","cueva","culpa","curar","danza","datos","deber","decir",
-  "dedos","dejar","denso","desde","deseo","dicha","dicho","dieta","digno","diosa","disco","dobla","dolor","dosis","drama","dulce","duros","ecoja","efect","ejote",
-  "elote","emana","emite","empuj","encio","enojo","entre","envio","eriza","error","escas","esmal","espia","estar","etapa","evita","exito","extra","fallo","farsa",
-  "feliz","fiera","fiesta","figma","finca","firma","fiscal","flaca","flaco","flora","flota","fondo","forma","forro","frase","freir","freno","fuego","fuera","fuero",
-  "fuert","fugaz","fumar","furia","gallo","ganas","garra","gasas","gasto","gatos","gemir","gener","gente","gesto","gigas","giran","globo","gober","golpe","gorra",
-  "grado","grano","grasa","grave","grieta","grito","grues","grupo","guapo","guera","guero","guia","gusto","haber","hacer","hacha","hacia","hadas","hagan","haras",
-  "harto","hasta","hayar","hazlo","hecho","herir","hielo","hierro","hijos","hilo","hogar","hojas","hondo","honor","hora","horas","horno","hotel","huevo","humor",
-  "ideal","ideas","igual","india","indio","irana","islas","jabon","jamas","jaula","jefes","joven","jugar","junto","jurar","justo","kilos","labor","lados","ladra",
-  "lago","lanza","lapiz","largo","latas","lavar","leche","lecho","lejos","lenta","lento","leona","letra","libre","libro","ligar","ligas","limon","linea","llama",
-  "llano","llave","llena","lleno","llora","lluvia","lobo","locos","logro","lomas","lucha","luego","lugar","lunar","luvia","macho","madre","magna","malas","malos",
-  "manda","manos","manta","marca","marea","margo","marzo","matar","mayor","mecha","medir","mejor","menor","menos","mente","mesas","meter","metro","miedo","mirar",
-  "mismo","mitad","modal","modas","mojar","moler","monta","monte","moral","morir","mosca","motos","movil","mucho","muela","muere","mujer","multa","mundo","mural",
-  "muslo","mutuo","nacer","nacil","nadie","naipe","nariz","natal","naval","naves","negro","nevar","nicho","nieve","nimio","nivel","noble","noche","nones","norma",
-  "norte","notar","notas","novia","novio","nubes","nuera","nueve","nuevo","nunca","obrar","obras","obten","ocaso","ochos","odiar","oeste","oigan","oirlo","ojala",
-  "ojito","olivo","olvid","opera","orada","orden","oreja","orina","orzar","osado","oscil","oscur","ovada","ovulo","oxida","pacas","pacer","padre","pagar","palas",
-  "palma","palos","panal","papel","parar","pared","parir","parte","pasar","paseo","pasto","patio","pecas","pedir","pegar","pelar","pelos","penar","peor","peras",
-  "perla","perro","pesar","pesca","pezon","picar","pieza","pilar","pilln","pillo","pilas","pinos","pinta","pinto","piojo","pipas","pisar","pista","placa","plaga",
-  "plana","plano","plata","playa","plaza","plazo","plena","pleno","pluma","pobre","pocas","poder","poema","poeta","polen","polis","pollo","polvo","poner","porro",
-  "porte","posar","poste","potro","pozos","prado","prima","primo","prisa","prosa","prueba","pudor","pueblo","puente","pugna","pulir","pulso","punal","punta","punto",
-  "queso","quien","quita","quiza","rabia","radar","ramas","rampa","rapar","rarez","rata","raton","razon","recia","recio","redes","regla","reino","rejas","reloj",
-  "remar","renta","resto","retar","reves","rezar","ricas","ricos","riego","rimar","risas","robar","roble","rocas","rodar","rodeo","rogar","rojas","rojos","rompe",
-  "ropa","rosas","rosca","rotar","rubia","rubio","rubor","rueda","rugir","ruido","ruina","rural","saber","sable","sacar","sacra","sacud","sagaz","saint","salsa",
-  "santo","sarna","satis","sedar","segun","selva","seman","senal","sender","senos","señor","seres","seria","serie","serio","serpe","servo","sesgo","sexto","silla",
-  "sismo","sobra","sobre","socio","solar","soldo","solos","somos","sonar","sonar","sopla","sordo","sorbo","sorna","sosar","sotil","suave","subir","sucio","sueco",
-  "suela","suelo","suena","sueno","suero","sufre","suite","sumar","super","surco","surge","susto","tabla","tacos","talco","talle","tambor","tanto","tapon","tarea",
-  "tarde","techo","telar","temer","tempo","tenaz","tengo","tenor","teñir","terco","terna","tesis","tiene","tierra","tieso","tigre","tiple","tirar","tirón","tiros",
-  "tocar","todas","todos","toldo","tomar","tonta","tonto","topar","toque","toral","torca","torpe","torso","tosco","total","traba","traer","trago","traje","trama",
-  "trapo","trata","trato","trece","treta","trigo","tripa","trono","tropa","trote","truco","truen","tumba","tumor","tunda","turno","tutor","ubica","ultra","unica",
-  "unico","unida","unido","untar","urnas","usado","usted","vacas","vagar","valla","valor","vamos","vapor","vasco","vasto","vayas","veces","vejez","velar","veloz",
-  "vemos","vende","venir","venta","veras","verde","verso","vespa","vicio","vida","vieja","viejo","vigas","vigor","villa","vinco","viral","vista","visto","vital",
-  "viuda","vivaz","viven","vivir","vocal","voces","voila","volar","voleo","votar","vuelo","yacer","yates","yegua","yendo","yermo","yerro","yesca","yihad","yogur",
-  "zafar","zagal","zambo","zanja","zarpa","zocas","zombi","zona","zonas","zorra","zorro","zueco","zurda","zurdo"
-];
-
-// All valid 5-letter words for checking guesses (includes solution words + more)
-const VALID = new Set(WORDS);
-
 // ===== STATE =====
 const ROWS = 6;
 const COLS = 5;
@@ -52,7 +10,7 @@ let stats = JSON.parse(localStorage.getItem('wordleStats') || '{"played":0,"won"
 
 // ===== INIT =====
 function init() {
-  solution = WORDS[Math.floor(Math.random() * WORDS.length)].toUpperCase();
+  solution = SOLUTIONS[Math.floor(Math.random() * SOLUTIONS.length)].toUpperCase();
   currentRow = 0;
   currentCol = 0;
   currentGuess = '';
@@ -136,13 +94,13 @@ function submitGuess() {
     shakeRow(currentRow);
     return;
   }
-  const guess = currentGuess;
-  if (!VALID.has(guess.toLowerCase())) {
+  const guess = currentGuess.toLowerCase();
+  if (!ALL_WORDS.has(guess)) {
     showMessage('No está en la lista');
     shakeRow(currentRow);
     return;
   }
-  revealGuess(guess);
+  revealGuess(currentGuess);
 }
 
 function revealGuess(guess) {
